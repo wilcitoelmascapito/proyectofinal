@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Impacto de los Videojuegos en Jóvenes</title>
+    <style>
+        :root {
+            --background: #111827;
+            --card-background: #1f2937;
+            --primary: #3b82f6;
+            --primary-hover: #2563eb;
+            --secondary: #6b7280;
+            --secondary-hover: #4b5563;
+            --text-primary: #f9fafb;
+            --text-muted: #9ca3af;
+            --border-color: #374151;
+        }
+        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background-color: var(--background); color: var(--text-primary); margin: 0; line-height: 1.6; }
+        .container { width: 90%; max-width: 1200px; margin: 0 auto; }
+        
+        header { border-bottom: 1px solid var(--border-color); background-color: rgba(17, 24, 39, 0.85); backdrop-filter: blur(10px); padding: 1rem 0; position: sticky; top: 0; z-index: 100; }
+        .header-content { display: flex; justify-content: space-between; align-items: center; }
+        .logo { display: flex; align-items: center; gap: 0.5rem; color: var(--text-primary); text-decoration: none; font-weight: 600; font-size: 1.25rem; }
+        .logo-icon { height: 2rem; width: 2rem; color: var(--primary); }
+        .main-nav { display: none; align-items: center; }
+        @media (min-width: 768px) {
+            .main-nav { display: flex; gap: 1.5rem; }
+            .main-nav a, .main-nav button { color: var(--text-muted); text-decoration: none; font-weight: 500; transition: color 0.2s; background: none; border: none; cursor: pointer; font-size: inherit; font-family: inherit; }
+            .main-nav a:hover, .main-nav a.active, .main-nav button:hover { color: var(--text-primary); }
+        }
+
+        .hero { text-align: center; padding: 6rem 1rem; }
+        .hero h1 { font-size: 3rem; margin-bottom: 1rem; }
+        .hero p { font-size: 1.2rem; max-width: 600px; margin: 0 auto 2rem auto; color: var(--text-muted); }
+        .cta-buttons { display: flex; justify-content: center; gap: 1rem; }
+        .button { display: inline-block; padding: 0.8rem 1.5rem; border-radius: 0.5rem; text-decoration: none; font-weight: 600; transition: background-color 0.2s; }
+        .button-primary { background-color: var(--primary); color: var(--text-primary); }
+        .button-primary:hover { background-color: var(--primary-hover); }
+        .button-secondary { background-color: var(--secondary); color: var(--text-primary); }
+        .button-secondary:hover { background-color: var(--secondary-hover); }
+
+        .key-themes { padding: 4rem 1rem; background-color: var(--card-background); }
+        .section-title { text-align: center; font-size: 2rem; margin-bottom: 3rem; }
+        .themes-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2rem; }
+        .theme-card { background-color: var(--background); padding: 2rem; border-radius: 0.5rem; text-align: center; border: 1px solid var(--border-color); }
+        .theme-card h3 { margin-top: 0; font-size: 1.5rem; color: var(--primary); }
+
+        .audience-links { padding: 4rem 1rem; text-align: center; }
+        .audience-links a { color: var(--text-muted); margin: 0 1rem; text-decoration: underline; }
+        .audience-links a:hover { color: var(--text-primary); }
+
+        footer { border-top: 1px solid var(--border-color); padding: 2rem 1rem; text-align: center; color: var(--text-muted); }
+
+        /* Login Modal */
+        .modal { display: none; position: fixed; z-index: 101; left: 0; top: 0; width: 100%; height: 100%; overflow: auto; background-color: rgba(0,0,0,0.6); }
+        .modal-content { background-color: var(--card-background); margin: 15% auto; padding: 2rem; border: 1px solid var(--border-color); width: 80%; max-width: 400px; border-radius: 0.5rem; position: relative; }
+        .close-button { color: var(--text-muted); position: absolute; top: 1rem; right: 1.5rem; font-size: 1.5rem; font-weight: bold; cursor: pointer; }
+        .modal h2 { text-align: center; margin-bottom: 2rem; }
+        .modal input { width: 100%; padding: 0.8rem; margin-bottom: 1rem; border-radius: 0.25rem; border: 1px solid var(--border-color); background-color: var(--background); color: var(--text-primary); }
+        .modal button { width: 100%; padding: 0.8rem; border-radius: 0.5rem; border: none; background-color: var(--primary); color: var(--text-primary); font-weight: 600; cursor: pointer; transition: background-color 0.2s; }
+        .modal button:hover { background-color: var(--primary-hover); }
+        #login-error { color: #ef4444; text-align: center; margin-top: 1rem; display: none; }
+
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container header-content">
+            <a href="index.html" class="logo">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="logo-icon"><path d="M17.32 5H6.68a4 4 0 0 0-3.978 3.59c-.006.052-.01.101-.017.152C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.545-.604-6.584-.685-7.258-.007-.05-.011-.1-.017-.151A4 4 0 0 0 17.32 5z"></path></svg>
+                <span>Impacto Videojuegos</span>
+            </a>
+            <nav class="main-nav">
+                <a href="index.html" class="active">Inicio</a>
+                <a href="analisis.html">Análisis Interactivo</a>
+                <a href="investigacion.html">Investigación</a>
+                <a href="consejos.html">Consejos</a>
+                <a href="padres.html">Padres</a>
+                <a href="resultados.html">Resultados</a>
+                <button id="login-button">Iniciar Sesión</button>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="container">
+                <h1>Explorando la Influencia de los Videojuegos</h1>
+                <p>Una plataforma para entender cómo los videojuegos moldean la mente, el bienestar y las conexiones sociales de los jóvenes.</p>
+                <div class="cta-buttons">
+                    <a href="analisis.html" class="button button-primary">Análisis Interactivo</a>
+                    <a href="investigacion.html" class="button button-secondary">Ver Investigación</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="key-themes">
+            <div class="container">
+                <h2 class="section-title">Temas Clave</h2>
+                <div class="themes-grid">
+                    <div class="theme-card">
+                        <h3>Desarrollo Cognitivo</h3>
+                        <p>Descubre cómo los videojuegos pueden mejorar habilidades como la resolución de problemas, la atención y la toma de decisiones.</p>
+                    </div>
+                    <div class="theme-card">
+                        <h3>Bienestar y Riesgos</h3>
+                        <p>Un análisis equilibrado sobre el impacto en la salud mental, las emociones y los posibles riesgos de un juego no saludable.</p>
+                    </div>
+                    <div class="theme-card">
+                        <h3>Impacto Social</h3>
+                        <p>Explora cómo las comunidades en línea y los juegos multijugador influyen en las amistades y habilidades sociales.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="audience-links">
+            <div class="container">
+                <a href="consejos.html">Para Jóvenes Jugadores</a>
+                <a href="padres.html">Para Padres y Educadores</a>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>© 2025 Impacto Videojuegos. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <!-- Login Modal -->
+    <div id="login-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-button">&times;</span>
+            <h2>Iniciar Sesión</h2>
+            <form id="login-form">
+                <input type="text" id="username" placeholder="Nombre de usuario" required>
+                <input type="password" id="password" placeholder="Contraseña" required>
+                <button type="submit">Entrar</button>
+            </form>
+            <p id="login-error"></p>
+        </div>
+    </div>
+
+    <script>
+        const loginModal = document.getElementById('login-modal');
+        const closeButton = document.querySelector('.close-button');
+
+        loginButton.onclick = () => loginModal.style.display = 'block';
+        closeButton.onclick = () => loginModal.style.display = 'none';
+        window.onclick = (event) => {
+            if (event.target == loginModal) {
+                loginModal.style.display = 'none';
+            }
+        };
+
+        document.getElementById('login-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            const errorElement = document.getElementById('login-error');
+
+            try {
+                const response = await fetch('http://localhost:3001/login', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ username, password })
+                });
+
+                if (response.ok) {
+                    const data = await response.json();
+                    localStorage.setItem('token', data.token);
+                    window.location.href = '/usuario.html';
+                } else {
+                    const error = await response.json();
+                    errorElement.textContent = error.message || 'Error al iniciar sesión.';
+                    errorElement.style.display = 'block';
+                }
+            } catch (err) {
+                errorElement.textContent = 'No se pudo conectar al servidor.';
+                errorElement.style.display = 'block';
+            }
+        });
+    </script>
+
+</body>
+</html>

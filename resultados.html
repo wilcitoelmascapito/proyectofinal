@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resultados de Encuestas - Impacto de los Videojuegos</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        :root { --background: #111827; --card-background: #1f2937; --primary: #3b82f6; --text-primary: #f9fafb; --text-muted: #9ca3af; --border-color: #374151; }
+        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background-color: var(--background); color: var(--text-primary); margin: 0; line-height: 1.6; }
+        .container { width: 90%; max-width: 1200px; margin: 0 auto; }
+        header { border-bottom: 1px solid var(--border-color); background-color: rgba(17, 24, 39, 0.85); backdrop-filter: blur(10px); padding: 1rem 0; position: sticky; top: 0; z-index: 100; }
+        .header-content { display: flex; justify-content: space-between; align-items: center; }
+        .logo { display: flex; align-items: center; gap: 0.5rem; color: var(--text-primary); text-decoration: none; font-weight: 600; font-size: 1.25rem; }
+        .logo-icon { height: 2rem; width: 2rem; color: var(--primary); }
+        .main-nav { display: none; }
+        @media (min-width: 768px) { .main-nav { display: flex; gap: 1.5rem; } .main-nav a { color: var(--text-muted); text-decoration: none; font-weight: 500; } .main-nav a:hover, .main-nav a.active { color: var(--text-primary); } }
+        main { padding: 4rem 1rem; }
+        .page-title { text-align: center; font-size: 2.5rem; margin-bottom: 1rem; }
+        .page-subtitle { text-align: center; font-size: 1.2rem; color: var(--text-muted); margin-bottom: 3rem; }
+        .section { margin-bottom: 4rem; }
+        .section-title { font-size: 2rem; margin-bottom: 2rem; text-align: center; }
+        .charts-grid { display: grid; grid-template-columns: 1fr; gap: 3rem; }
+        @media (min-width: 768px) { .charts-grid { grid-template-columns: 1fr 1fr; } }
+        .chart-container { background-color: var(--card-background); padding: 2rem; border-radius: 0.5rem; }
+        .table-container { overflow-x: auto; background-color: var(--card-background); padding: 1rem; border-radius: 0.5rem; }
+        table { width: 100%; border-collapse: collapse; text-align: left; }
+        th, td { padding: 1rem; border-bottom: 1px solid var(--border-color); }
+        th { background-color: #374151; }
+        #no-data-message { text-align: center; color: var(--text-muted); padding: 2rem; }
+        footer { border-top: 1px solid var(--border-color); padding: 2rem 1rem; text-align: center; color: var(--text-muted); }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container header-content">
+            <a href="index.html" class="logo">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="logo-icon"><path d="M17.32 5H6.68a4 4 0 0 0-3.978 3.59c-.006.052-.01.101-.017.152C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.545-.604-6.584-.685-7.258-.007-.05-.011-.1-.017-.151A4 4 0 0 0 17.32 5z"></path></svg>
+                <span>Impacto Videojuegos</span>
+            </a>
+            <nav class="main-nav">
+                <a href="index.html">Inicio</a>
+                <a href="analisis.html">Análisis Interactivo</a>
+                <a href="investigacion.html">Investigación</a>
+                <a href="consejos.html">Consejos</a>
+                <a href="padres.html">Padres</a>
+                <a href="resultados.html" class="active">Resultados</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <div class="container">
+            <h1 class="page-title">Resultados de Encuestas</h1>
+            <p class="page-subtitle">Visualización de datos agregados y anónimos de todos los participantes.</p>
+
+            <div id="charts-section">
+                <section class="section">
+                    <div class="charts-grid">
+                        <div class="chart-container"><canvas id="hoursChart"></canvas></div>
+                        <div class="chart-container"><canvas id="impactChart"></canvas></div>
+                    </div>
+                </section>
+                <section class="section">
+                    <h2 class="section-title">Tabla de Datos Anónimos</h2>
+                    <div class="table-container">
+                        <table>
+                            <thead><tr><th>ID de Usuario (Anónimo)</th><th>Horas/Semana</th><th>Impacto en Notas</th><th>Emoción Post-Juego</th></tr></thead>
+                            <tbody id="results-table-body"></tbody>
+                        </table>
+                    </div>
+                </section>
+            </div>
+            <div id="no-data-message" style="display: none;"><p>Aún no hay suficientes datos para mostrar. ¡Sé el primero en completar la encuesta en la sección de Análisis Interactivo!</p></div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container"><p>© 2025 Impacto Videojuegos. Todos los derechos reservados.</p></div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', async () => {
+            try {
+                const response = await fetch('/api/survey/results');
+                if (!response.ok) throw new Error('Network response was not ok');
+                const data = await response.json();
+
+                if (data.length === 0) {
+                    document.getElementById('charts-section').style.display = 'none';
+                    document.getElementById('no-data-message').style.display = 'block';
+                    return;
+                }
+
+                processAndRenderCharts(data);
+                populateTable(data);
+
+            } catch (error) {
+                console.error('Error fetching survey results:', error);
+                document.getElementById('charts-section').style.display = 'none';
+                document.getElementById('no-data-message').innerHTML = '<p>Error al cargar los datos. Inténtalo de nuevo más tarde.</p>';
+                document.getElementById('no-data-message').style.display = 'block';
+            }
+        });
+
+        function processAndRenderCharts(data) {
+            const chartOptions = { plugins: { legend: { labels: { color: 'white' } } }, scales: { y: { ticks: { color: 'white' }, grid: { color: 'var(--border-color)' } }, x: { ticks: { color: 'white' }, grid: { color: 'var(--border-color)' } } } };
+            
+            // Process Hours Data
+            const hoursLabels = ['0-5h', '6-10h', '11-15h', '16-20h', '>20h'];
+            const hoursData = [0, 0, 0, 0, 0];
+            data.forEach(row => {
+                const h = row.hours_played;
+                if (h <= 5) hoursData[0]++;
+                else if (h <= 10) hoursData[1]++;
+                else if (h <= 15) hoursData[2]++;
+                else if (h <= 20) hoursData[3]++;
+                else hoursData[4]++;
+            });
+
+            const hoursCtx = document.getElementById('hoursChart').getContext('2d');
+            new Chart(hoursCtx, { type: 'bar', data: { labels: hoursLabels, datasets: [{ label: 'Nº de Estudiantes', data: hoursData, backgroundColor: '#3b82f6' }] }, options: { ...chartOptions, plugins: { ...chartOptions.plugins, title: { display: true, text: 'Horas de Juego por Semana', color: 'white' } } } });
+
+            // Process Impact Data
+            const impactCounts = data.reduce((acc, row) => { acc[row.academic_impact] = (acc[row.academic_impact] || 0) + 1; return acc; }, {});
+            const impactLabels = Object.keys(impactCounts);
+            const impactData = Object.values(impactCounts);
+
+            const impactCtx = document.getElementById('impactChart').getContext('2d');
+            new Chart(impactCtx, { type: 'pie', data: { labels: impactLabels, datasets: [{ data: impactData, backgroundColor: ['#22c55e', '#f59e0b', '#ef4444', '#6366f1'] }] }, options: { plugins: { legend: { labels: { color: 'white' } }, title: { display: true, text: 'Impacto Académico Percibido', color: 'white' } } } });
+        }
+
+        function populateTable(data) {
+            const tableBody = document.getElementById('results-table-body');
+            tableBody.innerHTML = ''; // Clear existing data
+            data.forEach((row, index) => {
+                const tr = document.createElement('tr');
+                tr.innerHTML = `<td>#${(index + 1).toString().padStart(3, '0')}</td><td>${row.hours_played}</td><td>${row.academic_impact}</td><td>${row.post_game_emotion}</td>`;
+                tableBody.appendChild(tr);
+            });
+        }
+    </script>
+
+</body>
+</html>

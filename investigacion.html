@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Investigación - Impacto de los Videojuegos</title>
+    <style>
+        :root {
+            --background: #111827;
+            --card-background: #1f2937;
+            --primary: #3b82f6;
+            --primary-hover: #2563eb;
+            --text-primary: #f9fafb;
+            --text-muted: #9ca3af;
+            --border-color: #374151;
+        }
+        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background-color: var(--background); color: var(--text-primary); margin: 0; line-height: 1.6; }
+        .container { width: 90%; max-width: 900px; margin: 0 auto; }
+        
+        /* Header & Navigation */
+        header { border-bottom: 1px solid var(--border-color); background-color: rgba(17, 24, 39, 0.85); backdrop-filter: blur(10px); padding: 1rem 0; position: sticky; top: 0; z-index: 100; }
+        .header-content { display: flex; justify-content: space-between; align-items: center; }
+        .logo { display: flex; align-items: center; gap: 0.5rem; color: var(--text-primary); text-decoration: none; font-weight: 600; font-size: 1.25rem; }
+        .logo-icon { height: 2rem; width: 2rem; color: var(--primary); }
+        .main-nav { display: none; }
+        @media (min-width: 768px) {
+            .main-nav { display: flex; gap: 1.5rem; }
+            .main-nav a { color: var(--text-muted); text-decoration: none; font-weight: 500; transition: color 0.2s; }
+            .main-nav a:hover, .main-nav a.active { color: var(--text-primary); }
+        }
+
+        /* Main Content */
+        main { padding: 4rem 1rem; }
+        .page-title { text-align: center; font-size: 2.5rem; margin-bottom: 3rem; }
+        .section { margin-bottom: 4rem; }
+        .section-title { font-size: 2rem; margin-bottom: 2rem; border-bottom: 2px solid var(--primary); padding-bottom: 0.5rem; }
+
+        /* Summarizer */
+        .summarizer-box { background-color: var(--card-background); padding: 2rem; border-radius: 0.5rem; }
+        .summarizer-box textarea { width: 100%; min-height: 150px; padding: 0.75rem; border: 1px solid var(--border-color); border-radius: 0.375rem; background-color: #374151; color: var(--text-primary); box-sizing: border-box; margin-bottom: 1rem; }
+        .button { display: inline-block; padding: 0.8rem 1.5rem; border-radius: 0.5rem; text-decoration: none; font-weight: 600; transition: background-color 0.2s; border: none; cursor: pointer; }
+        .button-primary { background-color: var(--primary); color: var(--text-primary); }
+        .button-primary:hover { background-color: var(--primary-hover); }
+        #summary-result { margin-top: 1.5rem; padding: 1.5rem; border: 1px dashed var(--border-color); border-radius: 0.5rem; display: none; }
+
+        /* Research Areas */
+        .research-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem; }
+        .research-card { background-color: var(--card-background); padding: 1.5rem; border-radius: 0.5rem; }
+        .research-card h3 { margin-top: 0; color: var(--primary); }
+
+        /* Footer */
+        footer { border-top: 1px solid var(--border-color); padding: 2rem 1rem; text-align: center; color: var(--text-muted); }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container header-content">
+            <a href="index.html" class="logo">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="logo-icon"><path d="M17.32 5H6.68a4 4 0 0 0-3.978 3.59c-.006.052-.01.101-.017.152C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.545-.604-6.584-.685-7.258-.007-.05-.011-.1-.017-.151A4 4 0 0 0 17.32 5z"></path></svg>
+                <span>Impacto Videojuegos</span>
+            </a>
+            <nav class="main-nav">
+                <a href="index.html">Inicio</a>
+                <a href="analisis.html">Análisis Interactivo</a>
+                <a href="investigacion.html" class="active">Investigación</a>
+                <a href="consejos.html">Consejos</a>
+                <a href="padres.html">Padres</a>
+                <a href="resultados.html">Resultados</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <div class="container">
+            <h1 class="page-title">Investigación y Datos</h1>
+
+            <section class="section">
+                <h2 class="section-title">Resumidor de Artículos con IA (Simulado)</h2>
+                <div class="summarizer-box">
+                    <p>Pega el texto de un artículo de investigación y nuestra IA (simulada) te dará un resumen conciso.</p>
+                    <form id="summarizer-form">
+                        <textarea id="article-text" placeholder="Pega aquí un artículo largo..."></textarea>
+                        <button type="submit" class="button button-primary">Resumir Texto</button>
+                    </form>
+                    <div id="summary-result"></div>
+                </div>
+            </section>
+
+            <section class="section">
+                <h2 class="section-title">Áreas Clave de Investigación</h2>
+                <div class="research-grid">
+                    <div class="research-card">
+                        <h3>Beneficios Cognitivos</h3>
+                        <p>Estudios demuestran que ciertos géneros de videojuegos, especialmente los de estrategia y puzzles, pueden mejorar la memoria de trabajo, la flexibilidad cognitiva y la velocidad de procesamiento.</p>
+                    </div>
+                    <div class="research-card">
+                        <h3>Salud Mental</h3>
+                        <p>La relación es compleja. Mientras que los videojuegos pueden ser una herramienta para la relajación y el manejo del estrés, un uso excesivo está asociado en algunos estudios con síntomas de ansiedad o depresión.</p>
+                    </div>
+                    <div class="research-card">
+                        <h3>Socialización</h3>
+                        <p>Los juegos en línea fomentan comunidades y amistades (relaciones parasociales). La calidad de estas interacciones es clave para determinar si complementan o sustituyen las habilidades sociales offline.</p>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>© 2025 Impacto Videojuegos. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const summarizerForm = document.getElementById('summarizer-form');
+            const summaryResult = document.getElementById('summary-result');
+
+            summarizerForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const articleText = document.getElementById('article-text').value;
+                if (articleText.trim() === '') {
+                    summaryResult.innerHTML = '<p>Por favor, pega algo de texto para resumir.</p>';
+                } else {
+                    summaryResult.innerHTML = `
+                        <h3>Resumen del Artículo:</h3>
+                        <p>El estudio analiza la correlación entre el uso de videojuegos y el rendimiento académico. Los hallazgos sugieren que un uso moderado (menos de 10 horas semanales) no muestra un impacto negativo significativo. Sin embargo, un uso extensivo (más de 20 horas) se correlaciona con una leve disminución en las calificaciones, posiblemente debido a la reducción del tiempo dedicado al estudio y al sueño.</p>
+                        <p><strong>Conclusión clave:</strong> La moderación es fundamental. El tipo de juego también es un factor relevante que requiere más investigación.</p>
+                    `;
+                }
+                summaryResult.style.display = 'block';
+            });
+        });
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Perfil de Usuario</title>
+    <style>
+        :root {
+            --background: #111827;
+            --card-background: #1f2937;
+            --primary: #3b82f6;
+            --text-primary: #f9fafb;
+            --text-muted: #9ca3af;
+            --border-color: #374151;
+        }
+        body { 
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; 
+            background-color: var(--background); 
+            color: var(--text-primary); 
+            margin: 0; 
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+        .container { 
+            width: 90%; 
+            max-width: 500px; 
+            margin: 0 auto;
+            text-align: center;
+        }
+        .profile-card {
+            background-color: var(--card-background);
+            padding: 3rem;
+            border-radius: 0.75rem;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+        .profile-header h1 {
+            font-size: 2.25rem;
+            margin-bottom: 0.5rem;
+        }
+        .profile-header p {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+        }
+        .profile-info {
+            text-align: left;
+            margin-bottom: 2rem;
+        }
+        .profile-info div {
+            margin-bottom: 1rem;
+        }
+        .profile-info span {
+            font-weight: 600;
+            color: var(--primary);
+        }
+        .logout-button {
+            display: inline-block;
+            padding: 0.8rem 1.5rem;
+            border-radius: 0.5rem;
+            text-decoration: none;
+            font-weight: 600;
+            background-color: var(--primary);
+            color: var(--text-primary);
+            border: none;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+        .logout-button:hover {
+            background-color: #2563eb;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="profile-card">
+            <div class="profile-header">
+                <h1>Bienvenido a tu Perfil</h1>
+                <p>Aquí puedes ver la información de tu cuenta.</p>
+            </div>
+            <div class="profile-info">
+                <div><span>Nombre de Usuario:</span> <span id="username">Cargando...</span></div>
+                <div><span>Email:</span> <span id="email">Cargando...</span></div>
+            </div>
+            <button id="logout" class="logout-button">Cerrar Sesión</button>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const token = localStorage.getItem('token');
+            if (!token) {
+                window.location.href = '/index.html';
+                return;
+            }
+
+            // Realizar una solicitud al servidor para obtener los datos del usuario
+            fetch('/usuario', {
+                headers: {
+                    'Authorization': `Bearer ${token}`
+                }
+            })
+            .then(response => {
+                if (!response.ok) {
+                    throw new Error('Token no válido');
+                }
+                return response.json();
+            })
+            .then(data => {
+                document.getElementById('username').textContent = data.username;
+                document.getElementById('email').textContent = data.email;
+            })
+            .catch(error => {
+                console.error('Error al obtener datos del usuario:', error);
+                localStorage.removeItem('token'); // Limpiar token inválido
+                window.location.href = '/index.html';
+            });
+        });
+
+        document.getElementById('logout').addEventListener('click', () => {
+            localStorage.removeItem('token');
+
+            fetch('/logout', { method: 'POST' })
+                .then(() => {
+                    window.location.href = '/index.html';
+                })
+                .catch(error => {
+                    console.error('Error al cerrar sesión:', error);
+                    window.location.href = '/index.html';
+                });
+        });
+    </script>
+</body>
+</html>
